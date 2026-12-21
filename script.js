@@ -249,23 +249,21 @@ function setupForms() {
       if (data._honey) return;
       delete data._honey;
 
+      const table = form.dataset.table;
+      const row =
+        table === "speaking_invitations"
+          ? { name: data.name, email: data.email, event: data.event, event_date: data.date || null, format: data.format, location: data.location || null, message: data.message || null }
+          : { form_type: form.dataset.formType, name: data.name, email: data.email, category: data.reason || data.stage || null, message: data.message };
+
       status.className = "form-status";
       status.textContent = "Sending...";
       button.disabled = true;
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.formEmail || SITE.email)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `${form.dataset.subject}: ${data.name || ""}`.trim(),
-            _template: "table",
-            _replyto: data.email,
-            form: form.dataset.subject,
-            ...data,
-          }),
+        await FORMS.submit({
+          table,
+          row,
+          email: { _subject: `${form.dataset.subject}: ${data.name || ""}`.trim(), _replyto: data.email, form: form.dataset.subject, ...data },
         });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || String(json.success) === "false") throw new Error(json.message);
         form.reset();
         status.classList.add("ok");
         status.textContent = "Thank you! Your message is on its way. I'll reply by email soon.";

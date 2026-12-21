@@ -14,6 +14,13 @@ const SITE = {
   // Every form on the site is delivered to this address via FormSubmit (https://formsubmit.co).
   // The very first submission sends a one-time activation email to this inbox; click it once.
   formEmail: "olanrewajuodeajo@gmail.com",
+  // Supabase (Postgres) database for form submissions. Paste your Project URL and the
+  // anon / publishable key from Supabase → Project Settings → API. The anon key is safe to publish:
+  // row-level security (supabase/schema.sql) only lets the website insert rows, never read them.
+  database: {
+    url: "",
+    anonKey: "",
+  },
   bookingLink: "", // e.g. a Calendly / Cal.com link for mentoring sessions
 
   highlights: [

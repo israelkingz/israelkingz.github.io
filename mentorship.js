@@ -88,19 +88,29 @@ function setupForm() {
     status.textContent = "Submitting...";
     button.disabled = true;
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.formEmail || SITE.email)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `2027 Mentorship Registration: ${fullName}`,
-          _template: "table",
-          _replyto: data.email,
+      await FORMS.submit({
+        table: "mentorship_registrations",
+        row: {
+          cohort: "2027",
+          first_name: data.first_name,
+          last_name: data.last_name,
+          gender: data.gender,
+          email: data.email,
+          phone: data.phone,
+          whatsapp: data.whatsapp,
+          academic_status: data.academic_status,
+          residence: data.residence,
+          career_path: data.career_path,
+          about: data.about,
+          motivation: data.motivation,
+          goal_1: data.goal_1,
+          goal_2: data.goal_2,
+          goal_3: data.goal_3,
+          commitment: data.commitment === "Yes",
           fee_due: amount,
-          ...data,
-        }),
+        },
+        email: { _subject: `2027 Mentorship Registration: ${fullName}`, _replyto: data.email, fee_due: amount, ...data },
       });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || String(json.success) === "false") throw new Error(json.message);
 
       form.hidden = true;
       const success = $("#registration-success");
