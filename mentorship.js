@@ -112,8 +112,10 @@ function setupForm() {
       );
       success.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch {
+      const body = Object.entries({ fee_due: amount, ...data }).map(([k, v]) => `${k}: ${v}`).join("\n");
+      const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`2027 Mentorship Registration: ${fullName}`)}&body=${encodeURIComponent(body)}`;
       status.classList.add("err");
-      status.innerHTML = `Couldn't submit right now. Please try again, or message <a href="${whatsappLink("Hello Israel, I'd like to register for the 2027 Mentorship Membership.")}" target="_blank" rel="noopener">${escapeHtml(P.payment.whatsappDisplay)}</a> on WhatsApp.`;
+      status.innerHTML = `Couldn't submit right now. <a href="${mailto}">Send your registration by email instead</a>, or message <a href="${whatsappLink("Hello Israel, I'd like to register for the 2027 Mentorship Membership.")}" target="_blank" rel="noopener">${escapeHtml(P.payment.whatsappDisplay)}</a> on WhatsApp.`;
     } finally {
       button.disabled = false;
     }
