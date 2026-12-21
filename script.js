@@ -241,38 +241,17 @@ function renderContact() {
 
 function setupForms() {
   document.querySelectorAll("form.form").forEach((form) => {
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       const status = form.querySelector(".form-status");
-      const button = form.querySelector("button[type=submit]");
       const data = Object.fromEntries(new FormData(form));
       if (data._honey) return;
       delete data._honey;
 
-      const table = form.dataset.table;
-      const row =
-        table === "speaking_invitations"
-          ? { name: data.name, email: data.email, event: data.event, event_date: data.date || null, format: data.format, location: data.location || null, message: data.message || null }
-          : { form_type: form.dataset.formType, name: data.name, email: data.email, category: data.reason || data.stage || null, message: data.message };
-
-      status.className = "form-status";
-      status.textContent = "Sending...";
-      button.disabled = true;
-      try {
-        await FORMS.submit({
-          table,
-          row,
-          email: { _subject: `${form.dataset.subject}: ${data.name || ""}`.trim(), _replyto: data.email, form: form.dataset.subject, ...data },
-        });
-        form.reset();
-        status.classList.add("ok");
-        status.textContent = "Thank you! Your message is on its way. I'll reply by email soon.";
-      } catch {
-        status.classList.add("err");
-        status.innerHTML = `Couldn't send right now. Please email <a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a>.`;
-      } finally {
-        button.disabled = false;
-      }
+      FORMS.submit({ _subject: `${form.dataset.subject}: ${data.name || ""}`.trim(), _replyto: data.email, form: form.dataset.subject, ...data });
+      form.reset();
+      status.className = "form-status ok";
+      status.textContent = "Thank you! Your message has been sent. I'll reply by email soon.";
     });
   });
 }

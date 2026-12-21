@@ -71,10 +71,8 @@ function setupCopy() {
 
 function setupForm() {
   const form = $("#registration-form");
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const status = form.querySelector(".form-status");
-    const button = form.querySelector("button[type=submit]");
     const data = Object.fromEntries(new FormData(form));
     if (data._honey) return;
     delete data._honey;
@@ -84,51 +82,17 @@ function setupForm() {
     const fullName = `${data.first_name} ${data.last_name}`.trim();
     const amount = data.residence === "Outside Nigeria" ? P.prices[1].amount : P.prices[0].amount;
 
-    status.className = "form-status";
-    status.textContent = "Submitting...";
-    button.disabled = true;
-    try {
-      await FORMS.submit({
-        table: "mentorship_registrations",
-        row: {
-          cohort: "2027",
-          first_name: data.first_name,
-          last_name: data.last_name,
-          gender: data.gender,
-          email: data.email,
-          phone: data.phone,
-          whatsapp: data.whatsapp,
-          academic_status: data.academic_status,
-          residence: data.residence,
-          career_path: data.career_path,
-          about: data.about,
-          motivation: data.motivation,
-          goal_1: data.goal_1,
-          goal_2: data.goal_2,
-          goal_3: data.goal_3,
-          commitment: data.commitment === "Yes",
-          fee_due: amount,
-        },
-        email: { _subject: `2027 Mentorship Registration: ${fullName}`, _replyto: data.email, fee_due: amount, ...data },
-      });
+    FORMS.submit({ _subject: `2027 Mentorship Registration: ${fullName}`, _replyto: data.email, fee_due: amount, ...data });
 
-      form.hidden = true;
-      const success = $("#registration-success");
-      success.hidden = false;
-      $("#success-name").textContent = data.first_name;
-      $("#success-amount").textContent = amount;
-      $("#success-whatsapp").href = whatsappLink(
-        `Hello Israel, I just registered for the 2027 Mentorship Membership.\nName: ${fullName}\nEmail: ${data.email}\nAmount: ${amount}\nHere is my proof of payment:`
-      );
-      success.scrollIntoView({ behavior: "smooth", block: "center" });
-    } catch {
-      const body = Object.entries({ fee_due: amount, ...data }).map(([k, v]) => `${k}: ${v}`).join("\n");
-      const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`2027 Mentorship Registration: ${fullName}`)}&body=${encodeURIComponent(body)}`;
-      status.classList.add("err");
-      status.innerHTML = `Couldn't submit right now. <a href="${mailto}">Send your registration by email instead</a>, or message <a href="${whatsappLink("Hello Israel, I'd like to register for the 2027 Mentorship Membership.")}" target="_blank" rel="noopener">${escapeHtml(P.payment.whatsappDisplay)}</a> on WhatsApp.`;
-    } finally {
-      button.disabled = false;
-    }
+    form.hidden = true;
+    const success = $("#registration-success");
+    success.hidden = false;
+    $("#success-name").textContent = data.first_name;
+    $("#success-amount").textContent = amount;
+    $("#success-whatsapp").href = whatsappLink(
+      `Hello Israel, I just registered for the 2027 Mentorship Membership.\nName: ${fullName}\nEmail: ${data.email}\nAmount: ${amount}\nHere is my proof of payment:`
+    );
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
 
