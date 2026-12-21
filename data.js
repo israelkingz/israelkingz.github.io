@@ -523,6 +523,13 @@ const SITE = {
       "Data Analysis", "Data Science", "Machine Learning Engineering", "AI / LLM Engineering",
       "Data Engineering", "AI Research / PhD", "Software Engineering", "Other",
     ],
+    nigerianStates: [
+      "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno",
+      "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT (Abuja)", "Gombe",
+      "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos",
+      "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto",
+      "Taraba", "Yobe", "Zamfara",
+    ],
   },
 
   mentoring: {

@@ -37,6 +37,9 @@ function render() {
   $("#career-path").innerHTML =
     `<option value="">Select...</option>` + P.careerPaths.map((c) => `<option>${escapeHtml(c)}</option>`).join("");
 
+  $("#state").innerHTML =
+    `<option value="">Select your state...</option>` + P.nigerianStates.map((s) => `<option>${escapeHtml(s)}</option>`).join("");
+
   $("#bank-name").textContent = P.payment.bank;
   $("#account-number").textContent = P.payment.accountNumber;
   $("#account-name").textContent = P.payment.accountName;
@@ -53,6 +56,18 @@ function setupCareerOther() {
     const other = select.value === "Other";
     wrap.hidden = !other;
     input.required = other;
+  });
+}
+
+function setupState() {
+  const residence = $("#residence");
+  const wrap = $("#state-wrap");
+  const select = $("#state");
+  residence.addEventListener("change", () => {
+    const inNigeria = residence.value === "Nigeria";
+    wrap.hidden = !inNigeria;
+    select.required = inNigeria;
+    if (!inNigeria) select.value = "";
   });
 }
 
@@ -129,6 +144,7 @@ function setupChrome() {
 
 render();
 setupCareerOther();
+setupState();
 setupCopy();
 setupForm();
 setupChrome();
