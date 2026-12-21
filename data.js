@@ -8,12 +8,12 @@ const SITE = {
     "I build reliable, culturally grounded AI: safe LLM agents, multi-agent RAG, and NLP for African languages that works where resources are scarce.",
   openTo: "Open to PhD positions & AI / Research Engineer roles",
   location: "Ibadan, Nigeria",
-  email: "iodeajo@gmail.com",
+  email: "olanrewajuodeajo@gmail.com",
   avatar: "assets/portrait.jpg",
   resume: "",
   // Every form on the site is delivered to this address via FormSubmit (https://formsubmit.co).
   // The very first submission sends a one-time activation email to this inbox; click it once.
-  formEmail: "iodeajo@gmail.com",
+  formEmail: "olanrewajuodeajo@gmail.com",
   bookingLink: "", // e.g. a Calendly / Cal.com link for mentoring sessions
 
   highlights: [
