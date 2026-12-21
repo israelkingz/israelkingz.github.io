@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Mentorship Membership | Israel Odeajo</title>
+  <meta name="description" content="Join Israel Odeajo's 2027 Mentorship Membership: weekly meetups, one-on-one calls, real projects, research papers and job simulation. ₦100,000 / $100 for one year." />
+  <meta property="og:title" content="2027 Mentorship Membership | Israel Odeajo" />
+  <meta property="og:description" content="Weekly meetups, one-on-one calls, real-project collaboration, research paper guidance and job simulation. Register now." />
+  <meta property="og:image" content="https://israelkingz.github.io/assets/mentorship-2027.jpg" />
+  <link rel="icon" href="assets/portrait.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Israel <span>Odeajo</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">← Main site</a>
+        <a href="#program">Program</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#payment">Payment</a>
+        <a href="#register" class="nav-cta">Register</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero program-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <span class="open-pill"><span class="dot"></span>Registration open for 2027</span>
+          <h1><span class="hello">Join the</span> <span class="gradient-text" id="program-title"></span></h1>
+          <p class="lead">A year of structured, hands-on mentorship to take you from where you are to the role, research or career you want in data and AI, with accountability every week.</p>
+          <div class="price-chips" id="price-chips"></div>
+          <div class="hero-cta">
+            <a href="#register" class="btn btn-primary">Register now</a>
+            <a href="#program" class="btn btn-glass">What you'll get</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <img class="flyer" id="program-flyer" alt="2027 Mentorship Membership flyer" />
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="section">
+      <div class="container">
+        <p class="kicker reveal">The program</p>
+        <h2 class="section-title reveal">What's inside the membership</h2>
+        <p class="section-sub reveal">Everything is designed around one outcome: real, visible progress toward your goals in 2027.</p>
+        <div class="feature-grid" id="features"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section alt">
+      <div class="container">
+        <p class="kicker reveal">Pricing</p>
+        <h2 class="section-title reveal">One simple membership</h2>
+        <div class="pricing-grid" id="pricing-cards"></div>
+
+        <h3 class="sub-title reveal">How to join</h3>
+        <ol class="steps reveal">
+          <li><strong>Register</strong><span>Fill the registration form below.</span></li>
+          <li><strong>Pay</strong><span>Transfer the membership fee to the account below.</span></li>
+          <li><strong>Send proof</strong><span>Send your proof of payment on WhatsApp.</span></li>
+          <li><strong>Get onboarded</strong><span>Receive your welcome pack and first session schedule.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="register" class="section">
+      <div class="container register-grid">
+        <div class="reveal">
+          <p class="kicker">Registration</p>
+          <h2 class="section-title">Apply for the <span class="gradient-text">2027 cohort</span></h2>
+          <p class="lead">Take your time on the motivation and goals. They help me tailor your strategic plan from day one.</p>
+          <ul class="check-list">
+            <li>All fields marked * are required</li>
+            <li>Your answers go straight to my inbox</li>
+            <li>After submitting, you'll see the payment details and a WhatsApp button to send your proof of payment</li>
+          </ul>
+        </div>
+
+        <div class="form-card glow reveal">
+          <form class="form" id="registration-form">
+            <div class="form-row">
+              <label>First name *<input name="first_name" required autocomplete="given-name" /></label>
+              <label>Last name *<input name="last_name" required autocomplete="family-name" /></label>
+            </div>
+            <div class="form-row">
+              <label>Gender *
+                <select name="gender" required>
+                  <option value="">Select...</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+              <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <div class="form-row">
+              <label>Phone number *<input type="tel" name="phone" required placeholder="+234..." autocomplete="tel" /></label>
+              <label>WhatsApp number *<input type="tel" name="whatsapp" required placeholder="+234..." /></label>
+            </div>
+            <div class="form-row">
+              <label>Academic status *
+                <select name="academic_status" required>
+                  <option value="">Select...</option>
+                  <option>Undergraduate</option>
+                  <option>BSc</option>
+                  <option>MSc</option>
+                  <option>PhD</option>
+                </select>
+              </label>
+              <label>Where are you based? *
+                <select name="residence" id="residence" required>
+                  <option value="">Select...</option>
+                  <option value="Nigeria">Nigeria (₦100,000)</option>
+                  <option value="Outside Nigeria">Outside Nigeria ($100)</option>
+                </select>
+              </label>
+            </div>
+            <label>Career path *
+              <select name="career_path" id="career-path" required></select>
+            </label>
+            <label class="hidden-field" id="career-other-wrap" hidden>Tell us your career path *<input name="career_path_other" id="career-other" /></label>
+            <label>A short description of yourself *<textarea name="about" rows="3" required placeholder="Your background, current role or studies, and skills so far"></textarea></label>
+            <label>Your motivation for joining *<textarea name="motivation" rows="3" required placeholder="Why this program, and why now?"></textarea></label>
+            <fieldset class="goals">
+              <legend>Three clear goals for the program *</legend>
+              <label><span class="goal-num">1</span><input name="goal_1" required placeholder="e.g. Land a junior ML engineer role by Q3" /></label>
+              <label><span class="goal-num">2</span><input name="goal_2" required placeholder="e.g. Publish my first workshop paper" /></label>
+              <label><span class="goal-num">3</span><input name="goal_3" required placeholder="e.g. Build 3 portfolio projects" /></label>
+            </fieldset>
+            <label class="consent"><input type="checkbox" name="commitment" value="Yes" required /> I commit to attending sessions and completing my weekly plan.</label>
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Submit registration</button>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+
+          <div class="success" id="registration-success" hidden>
+            <div class="success-icon">✓</div>
+            <h3>Registration received!</h3>
+            <p>Thank you, <span id="success-name"></span>. To complete your registration, pay <strong id="success-amount"></strong> to the account below, then send your proof of payment on WhatsApp.</p>
+            <a class="btn btn-primary" id="success-whatsapp" target="_blank" rel="noopener">Send proof of payment on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="payment" class="section alt">
+      <div class="container">
+        <p class="kicker reveal">Payment</p>
+        <h2 class="section-title reveal">Payment details</h2>
+        <div class="payment-grid">
+          <div class="bank-card reveal">
+            <div class="bank-top"><span>Bank transfer</span><strong id="bank-name"></strong></div>
+            <div class="bank-number">
+              <span id="account-number"></span>
+              <button class="copy-btn" id="copy-account" type="button">Copy</button>
+            </div>
+            <div class="bank-bottom">
+              <div><small>Account name</small><strong id="account-name"></strong></div>
+              <div><small>Amount</small><strong>₦100,000</strong></div>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3 class="pay-title">After paying</h3>
+            <p class="lead">Send your proof of payment (screenshot or receipt) with your full name on WhatsApp to <strong id="wa-display"></strong>.</p>
+            <a class="btn btn-whatsapp" id="whatsapp-btn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>
+              Send proof on WhatsApp
+            </a>
+            <p class="intl-note">International mentees ($100): message me on WhatsApp before paying, and I'll share the best international payment option for your country.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Israel Olanrewaju Odeajo</p>
+      <a href="index.html" class="back-top">← Back to main site</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="mentorship.js"></script>
+</body>
+</html>

@@ -494,6 +494,37 @@ const SITE = {
     },
   ],
 
+  program2027: {
+    title: "2027 Mentorship Membership",
+    flyer: "assets/mentorship-2027.jpg",
+    validity: "Valid for 1 year",
+    prices: [
+      { label: "Nigeria-based mentees", amount: "₦100,000" },
+      { label: "International mentees", amount: "$100" },
+    ],
+    features: [
+      { icon: "📅", title: "Weekly meetups", text: "Group sessions every week to learn, share progress and stay accountable." },
+      { icon: "🎧", title: "One-on-one calls", text: "Personal calls to unblock you and tailor guidance to your path." },
+      { icon: "🧭", title: "Strategic plan", text: "Your personal plan, reviewed weekly, with a deeper monthly review." },
+      { icon: "🎤", title: "Presentations", text: "Present your work regularly to build confidence and communication skills." },
+      { icon: "🤝", title: "Real-project collaboration", text: "Work on real projects with me and other mentees and build a portfolio that stands out." },
+      { icon: "📄", title: "Research paper", text: "Get guided from idea to write-up toward a research paper you can submit to workshops and conferences." },
+      { icon: "💼", title: "Job simulation", text: "Practise real-world tasks, plus mock live interviews and preparation for your target role." },
+      { icon: "📚", title: "Full resource access", text: "My materials, masterclasses, workshops, trainings, internship opportunities and referrals for entry roles." },
+    ],
+    payment: {
+      accountName: "Israel Odeajo",
+      accountNumber: "5300272015",
+      bank: "FCMB",
+      whatsapp: "2349034046750",
+      whatsappDisplay: "+234 903 404 6750",
+    },
+    careerPaths: [
+      "Data Analysis", "Data Science", "Machine Learning Engineering", "AI / LLM Engineering",
+      "Data Engineering", "AI Research / PhD", "Software Engineering", "Other",
+    ],
+  },
+
   mentoring: {
     intro:
       "I've mentored through DeepTech_Ready (Outstanding Mentor, Cohort 3), Young Data Professionals, AI Saturdays Ibadan and Andela Learning Community, and co-authored my first AfricaNLP paper with a mentee. I offer one-on-one sessions for students and early-career engineers.",
