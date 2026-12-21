@@ -41,7 +41,7 @@ function render() {
   $("#account-number").textContent = P.payment.accountNumber;
   $("#account-name").textContent = P.payment.accountName;
   $("#wa-display").textContent = P.payment.whatsappDisplay;
-  $("#whatsapp-btn").href = whatsappLink("Hello Israel, here is my proof of payment for the 2027 Mentorship Membership. My name is ");
+  $("#whatsapp-btn").href = whatsappLink("Hi Coach Israel, I have just subscribed to the 2027 Mentorship Membership. Here is my proof of payment. My name is ");
   $("#year").textContent = new Date().getFullYear();
 }
 
@@ -90,7 +90,7 @@ function setupForm() {
     $("#success-name").textContent = data.first_name;
     $("#success-amount").textContent = amount;
     $("#success-whatsapp").href = whatsappLink(
-      `Hello Israel, I just registered for the 2027 Mentorship Membership.\nName: ${fullName}\nEmail: ${data.email}\nAmount: ${amount}\nHere is my proof of payment:`
+      `Hi Coach Israel, I have just subscribed to the 2027 Mentorship Membership.\nName: ${fullName}\nEmail: ${data.email}\nAmount: ${amount}\nHere is my proof of payment:`
     );
     success.scrollIntoView({ behavior: "smooth", block: "center" });
   });
